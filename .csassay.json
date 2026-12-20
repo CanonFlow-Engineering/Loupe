@@ -1,0 +1,36 @@
+{
+  "profile": "native",
+  "release": {
+    "allowPreviewToolchain": true,
+    "requiredTargetFrameworks": [
+      "net11.0"
+    ],
+    "requiredRules": [
+      "CSAI0001",
+      "CSAI0002",
+      "CSAN0001",
+      "CSAN0002",
+      "CSAN0003",
+      "CSAN0004",
+      "CSAP0001"
+    ],
+    "tests": []
+  },
+  "boundaries": {
+    "coreProjects": [],
+    "shellProjects": [
+      "src/Loupe.Extract.CSharp/Loupe.Extract.CSharp.csproj"
+    ],
+    "coreNamespaces": [],
+    "shellNamespaces": [
+      "Loupe.Extract.CSharp"
+    ]
+  },
+  "representations": {
+    "resultTypes": [],
+    "optionTypes": [],
+    "closedTypes": []
+  },
+  "domainPrimitives": {},
+  "suppressions": []
+}

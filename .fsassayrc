@@ -1,0 +1,27 @@
+{
+  "profile": "core",
+  "exclude": [
+    "obj",
+    "bin",
+    "artifacts",
+    "docs"
+  ],
+  "coreProjects": [
+    "src/Loupe.Core/Loupe.Core.fsproj"
+  ],
+  "shellProjects": [
+    "src/Loupe.Extract.FSharp/Loupe.Extract.FSharp.fsproj",
+    "src/Loupe.Deliver/Loupe.Deliver.fsproj",
+    "src/Loupe.Cli/Loupe.Cli.fsproj",
+    "tests/Loupe.Tests/Loupe.Tests.fsproj"
+  ],
+  "coreNamespaces": [
+    "Loupe.Core"
+  ],
+  "shellNamespaces": [
+    "Loupe.Extract.FSharp",
+    "Loupe.Deliver",
+    "Loupe.Cli",
+    "Loupe.Tests"
+  ]
+}

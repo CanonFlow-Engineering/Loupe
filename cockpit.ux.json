@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "ux-interactions/1.0",
+  "sources": [
+    "ui/index.html",
+    "ui/welcome.html",
+    "ui/cff-evidence.css",
+    "ui/cockpit.css",
+    "ui/lineage.js",
+    "ui/cockpit.js"
+  ],
+  "profiles": [
+    { "id": "wide", "input": "keyboard", "outputs": ["visual"], "conditions": ["offline", "wide"] },
+    { "id": "narrow", "input": "touch", "outputs": ["visual"], "conditions": ["offline", "narrow"] }
+  ],
+  "initial": "start",
+  "states": [
+    { "id": "start", "kind": "active" },
+    { "id": "blocked", "kind": "error" },
+    { "id": "downloaded", "kind": "complete" }
+  ],
+  "transitions": [
+    { "id": "export", "pattern": "submit", "from": "start", "to": "blocked" },
+    { "id": "retry", "pattern": "recover", "from": "blocked", "to": "downloaded" }
+  ]
+}

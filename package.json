@@ -1,0 +1,7 @@
+{
+  "name": "loupe-viewer",
+  "private": true,
+  "scripts": {
+    "test": "node --test eng/test-lineage.mjs && node eng/test-gallery.mjs"
+  }
+}

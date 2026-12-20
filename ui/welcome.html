@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'"
+    />
+    <title>Loupe Stage Overview</title>
+    <link rel="stylesheet" href="./cff-evidence.css" />
+    <link rel="stylesheet" href="./cockpit.css" />
+  </head>
+  <body data-cff-shell="1.0.0" data-cff-theme="cff-evidence/1.0.0" data-page-kind="overview">
+    <a class="skip-link" href="#main">Skip to primary content</a>
+    <header
+      class="product-header guide-header"
+      data-cff-product="Loupe"
+      data-cff-version="0.1.0"
+      data-cff-status="Preview"
+      data-cff-authority="Static Typed-AST source evidence"
+    >
+      <div class="header-row">
+        <p class="product-title">Loupe</p>
+        <nav aria-label="Primary">
+          <ul class="primary-nav"><li><a aria-current="page" href="#main">Stage guide</a></li>
+          <li><a href="#zoom-ladder">Zoom levels</a></li></ul>
+        </nav>
+      </div>
+    </header>
+    <main class="guide" id="main" tabindex="-1">
+      <p class="eyebrow">01 / Loupe architecture</p>
+      <h1>From source to system map</h1>
+      <p class="rail-note">Expand a module to see its role. Follow the same path in your own atlas.</p>
+      <section class="flow" aria-label="Loupe processing stages">
+        <div class="inputs">
+          <details>
+            <summary><span>F#</span> FCS</summary>
+            <p>Loupe.Extract.FSharp reads projects, unions and functions.</p>
+          </details>
+          <details>
+            <summary><span>C#</span> Roslyn</summary>
+            <p>Loupe.Extract.CSharp identifies routes, types and calls.</p>
+          </details>
+        </div>
+        <details class="core">
+          <summary><span>02</span> Loupe.Core</summary>
+          <p>Stitcher joins source facts. Grouping builds views of the system and its data stores.</p>
+        </details>
+        <div class="outputs">
+          <details>
+            <summary><span>03</span> Archify</summary>
+            <p>Loupe.Deliver sends diagram specifications to the renderer.</p>
+          </details>
+          <details>
+            <summary><span>04</span> Atlas receipt</summary>
+            <p>The gallery pairs completed views with source locations and evidence grades.</p>
+          </details>
+        </div>
+      </section>
+      <section id="zoom-ladder" aria-labelledby="levels">
+        <p class="eyebrow">02 / Navigation</p>
+        <h2 id="levels">Choose a zoom level</h2>
+        <dl>
+          <dt>L0 · Architecture</dt><dd>Locate services and their dependencies.</dd>
+          <dt>L1 · Flow</dt><dd>Follow a request through calls and data stores.</dd>
+          <dt>L2 · Domain</dt><dd>Inspect state changes and storage schemas.</dd>
+          <dt>L3 · Code</dt><dd>Explore modules, cycles and source findings.</dd>
+          <dt>L4 · Brief</dt><dd>Read the system overview.</dd>
+        </dl>
+      </section>
+    </main>
+    <footer class="product-footer">
+      <p>Loupe 0.1.0 · Preview · Static source evidence</p>
+    </footer>
+  </body>
+</html>

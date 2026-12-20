@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "js-assay-policy/0.1",
+  "domainFiles": ["ui/lineage.js"],
+  "boundaryFiles": ["ui/cockpit.js"],
+  "evidenceFiles": [
+    "ui/index.html", "ui/welcome.html", "ui/cff-evidence.css", "ui/cockpit.css",
+    "eng/test-lineage.mjs", "eng/test-gallery.mjs", "src/Loupe.Deliver/AtlasDelivery.fs"
+  ],
+  "requiredCommands": [
+    ["node", "--test", "eng/test-lineage.mjs"],
+    ["node", "eng/test-gallery.mjs"]
+  ]
+}

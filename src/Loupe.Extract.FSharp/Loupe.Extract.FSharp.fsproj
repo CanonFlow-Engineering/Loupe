@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="FSharpAstExtractor.fs" />
+    <Compile Include="WorkspaceScanner.fs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="FSharp.Core" />
+    <PackageReference Include="FSharp.Compiler.Service" />
+    <PackageReference Include="Tomlyn" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Loupe.Core\Loupe.Core.fsproj" />
+    <ProjectReference Include="..\Loupe.Extract.CSharp\Loupe.Extract.CSharp.csproj" />
+  </ItemGroup>
+
+</Project>

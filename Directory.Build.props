@@ -1,0 +1,15 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework Condition="'$(TargetFramework)' == ''">net11.0</TargetFramework>
+    <LangVersion Condition="'$(MSBuildProjectExtension)' == '.fsproj'">11.0</LangVersion>
+    <LangVersion Condition="'$(MSBuildProjectExtension)' == '.csproj'">15.0</LangVersion>
+    <Nullable Condition="'$(MSBuildProjectExtension)' == '.csproj'">enable</Nullable>
+    <ImplicitUsings Condition="'$(MSBuildProjectExtension)' == '.csproj'">enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <NuGetAudit>false</NuGetAudit>
+    <Deterministic>true</Deterministic>
+    <DebugType>portable</DebugType>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <Authors>CanonFlow Engineering</Authors>
+  </PropertyGroup>
+</Project>

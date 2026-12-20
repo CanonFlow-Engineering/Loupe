@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; frame-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Loupe Estate Cockpit — CanonFlow Architecture Visualizer</title>
+    <link rel="stylesheet" href="./cff-evidence.css" />
+    <link rel="stylesheet" href="./cockpit.css" />
+    <script src="./lineage.js" defer></script>
+    <script src="./cockpit.js" defer></script>
+  </head>
+  <body data-cff-shell="1.0.0" data-cff-theme="cff-evidence/1.0.0" data-page-kind="overview">
+    <a class="skip-link" href="#main">Skip to primary content</a>
+
+    <header
+      class="product-header"
+      data-cff-product="Loupe"
+      data-cff-version="0.1.0"
+      data-cff-status="Preview"
+      data-cff-authority="Static Typed-AST source evidence"
+    >
+      <div class="header-row">
+        <a class="product-title" href="#main">
+          <span class="mark" aria-hidden="true"></span>
+          Loupe
+        </a>
+        <p class="product-meta">CanonFlow <span> / </span> Estate cockpit</p>
+        <nav aria-label="Primary">
+          <ul class="primary-nav">
+            <li><a aria-current="page" href="#main">Explorer</a></li>
+            <li><a id="guide" href="./welcome.html" target="loupe-stage">Stage guide</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="cockpit-main" id="main" tabindex="-1">
+      <section class="catalog-rail" aria-labelledby="systems-heading">
+        <h1 class="rail-heading" id="systems-heading">Systems</h1>
+        <p class="rail-note">Find a project, store or diagram.</p>
+
+        <noscript>
+          <p class="noscript-banner">
+            JavaScript is off. Select any diagram link below to load it in the stage, or run the local verifier for authoritative checks.
+          </p>
+        </noscript>
+
+        <div class="cockpit-toolbar">
+          <div class="cockpit-controls">
+            <div class="control-group">
+              <label for="system-filter">Search</label>
+              <input
+                id="system-filter"
+                class="control-input"
+                type="search" maxlength="120"
+                autocomplete="off"
+                placeholder="Search the catalog"
+              />
+            </div>
+            <div class="control-group">
+              <label for="zoom-filter">Zoom level</label>
+              <select id="zoom-filter" class="control-select">
+                <option value="all">All levels</option>
+                <option value="L4">L4 · Executive Explainer</option>
+                <option value="L0">L0 · Bird's-Eye Architecture</option>
+                <option value="L1">L1 · Dataflow and Call Slices</option>
+                <option value="L2">L2 · Domain States and Schemas</option>
+                <option value="L3">L3 · Code Health and 3D Atlas</option>
+              </select>
+            </div>
+          </div>
+
+          <button id="export-snapshot-btn" class="primary-btn" type="button" disabled>
+            Export snapshot
+          </button>
+
+          <p id="filter-status" class="status-pill" role="status" aria-live="polite">
+            Preview · Select a diagram
+          </p>
+          <p id="storage-status" class="notice-copy" aria-live="polite"></p>
+          <p id="export-status" class="notice-copy" aria-live="polite"></p>
+        </div>
+
+        <p id="empty-filter-state" class="empty-note" hidden>
+          No diagrams match the current filter. Edit the search text or select All levels.
+        </p>
+
+        <div id="reset" hidden><button type="button" id="clear-filters">Clear filters</button></div>
+
+        <!-- catalog-start -->
+        <details class="system-card" data-system="Loupe Stage Guide" open>
+          <summary>
+            <span>Loupe Stage Guide</span>
+            <span class="badge-pass">2 views</span>
+          </summary>
+          <p class="system-stats">F# · C# · Hydra · Archify</p>
+          <ul class="zoom-links">
+            <li>
+              <a
+                href="./welcome.html"
+                target="loupe-stage"
+                data-zoom="L4"
+                data-system="Loupe Stage Guide"
+              >
+                <span>L4 · Overview stage guide</span>
+                <span class="zoom-tag">Brief</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="./welcome.html#zoom-ladder"
+                target="loupe-stage"
+                data-zoom="L0"
+                data-system="Loupe Stage Guide"
+              >
+                <span>L0 · Five-level zoom ladder</span>
+                <span class="zoom-tag">Map</span>
+              </a>
+            </li>
+          </ul>
+          <div class="evidence" hidden>
+            <strong class="section-name">How to read the guide</strong>
+            <p>The guide explains Loupe's modules. Generate a gallery to inspect project boundaries, store links and source locations for each system.</p>
+          </div>
+        </details>
+        <!-- catalog-end -->
+      </section>
+
+      <section class="stage-panel" id="stage-region" aria-labelledby="stage-heading">
+        <div class="stage-bar">
+          <div class="stage-heading-group">
+            <h2 id="stage-heading">Diagram viewer</h2>
+            <p id="active-view-label" class="active-breadcrumb">Loupe Stage Guide · L4 · Overview stage guide</p>
+          </div>
+          <a id="open-standalone-link" class="stage-open-link" href="./welcome.html" target="_blank" rel="noopener">Open view ↗</a>
+        </div>
+        <div class="tools" hidden>
+          <button type="button" id="previous" aria-label="Previous matching view" title="Previous matching view">←</button>
+          <button type="button" id="next" aria-label="Next matching view" title="Next matching view">→</button>
+          <span id="overview" hidden><button type="button">All systems</button></span>
+          <button type="button" id="inspect">Evidence</button>
+          <button type="button" id="compare" aria-pressed="false">Compare</button>
+          <button type="button" id="focus-stage" aria-pressed="false">Focus</button>
+        </div>
+        <p id="compare-hint" class="notice-copy" role="status"></p>
+        <div class="panes">
+          <section id="pinned" hidden aria-labelledby="pin-label">
+            <h3 id="pin-label">Pinned view</h3>
+            <iframe id="pinned-frame" title="Pinned Loupe diagram"></iframe>
+          </section>
+          <section id="estate" aria-labelledby="total" hidden>
+            <p class="eyebrow">Source inventory</p>
+            <h3 id="total" aria-live="polite">Systems</h3>
+            <p class="rail-note">Select a system to open its first matching diagram. Each bar shows its count relative to the largest system.</p>
+            <div class="metrics">
+              <button type="button" data-metric="projects" aria-pressed="true">Projects</button>
+              <button type="button" data-metric="endpoints" aria-pressed="false">Endpoints</button>
+              <button type="button" data-metric="resources" aria-pressed="false">Resources</button>
+            </div>
+            <ul id="estate-rows"></ul>
+          </section>
+          <iframe class="diagram-frame" name="loupe-stage" src="./welcome.html" title="Interactive Loupe architecture diagram viewer"></iframe>
+        </div>
+        <dialog id="inspector" aria-labelledby="evidence-heading">
+          <form method="dialog"><button type="submit">Close</button></form>
+          <h2 id="evidence-heading">System evidence</h2>
+          <p class="rail-note">Static source evidence. Confirm inferred links before use.</p>
+          <section id="trace" aria-label="Resource links" hidden></section>
+          <div id="facts"></div>
+        </dialog>
+      </section>
+    </main>
+
+    <footer class="product-footer">
+      <div class="footer-row">
+        <p>Loupe 0.1.0 · Preview · Apache-2.0</p>
+        <p>Static source evidence · FCS, Roslyn, Hydra and Archify</p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="../src/Loupe.Core/Loupe.Core.fsproj" />
+  <Project Path="../src/Loupe.Extract.FSharp/Loupe.Extract.FSharp.fsproj" />
+  <Project Path="../src/Loupe.Deliver/Loupe.Deliver.fsproj" />
+  <Project Path="../src/Loupe.Cli/Loupe.Cli.fsproj" />
+  <Project Path="../tests/Loupe.Tests/Loupe.Tests.fsproj" />
+</Solution>

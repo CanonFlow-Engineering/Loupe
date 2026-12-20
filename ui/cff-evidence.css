@@ -1,0 +1,100 @@
+/* CFF Evidence 1.0.0 — semantic tokens for CanonFlow Loupe Estate Cockpit. */
+:root {
+  color-scheme: light dark;
+
+  --cf-bg: #F7F9FB;
+  --cf-surface: #FFFFFF;
+  --cf-surface-raised: #EEF3F8;
+  --cf-text: #0F172A;
+  --cf-text-muted: #3E4C5E;
+  --cf-outline: #526071;
+  --cf-border: #CBD5E1;
+
+  --cf-primary: #005299;
+  --cf-primary-hover: #003E75;
+  --cf-on-primary: #FFFFFF;
+  --cf-primary-container: #D6EAFF;
+  --cf-on-primary-container: #00274A;
+  --cf-secondary: #006066;
+  --cf-on-secondary: #FFFFFF;
+
+  --cf-pass: #14532D;
+  --cf-pass-bg: #F0FDF4;
+  --cf-danger-fg: #991B1B;
+  --cf-danger-bg: #FEF2F2;
+  --cf-focus: #005299;
+
+  --cf-space-1: 0.25rem;
+  --cf-space-2: 0.5rem;
+  --cf-space-3: 0.75rem;
+  --cf-space-4: 1rem;
+  --cf-space-6: 1.5rem;
+  --cf-radius-small: 0.5rem;
+  --cf-radius-medium: 0.75rem;
+  --cf-border-width: 0.0625rem;
+  --cf-focus-width: 0.1875rem;
+  --cf-motion-fast: 140ms;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --cf-bg: #0B0F14;
+    --cf-surface: #121922;
+    --cf-surface-raised: #182231;
+    --cf-text: #F1F5F9;
+    --cf-text-muted: #CBD5E1;
+    --cf-outline: #94A3B8;
+    --cf-border: #475569;
+
+    --cf-primary: #8FC7FF;
+    --cf-primary-hover: #BAE0FF;
+    --cf-on-primary: #001E36;
+    --cf-primary-container: #0B3D68;
+    --cf-on-primary-container: #E0F0FF;
+    --cf-secondary: #68D5D8;
+    --cf-on-secondary: #002E30;
+
+    --cf-pass: #BBF7D0;
+    --cf-pass-bg: #14532D;
+    --cf-danger-fg: #FECACA;
+    --cf-danger-bg: #450A0A;
+    --cf-focus: #FFBF47;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --cf-border-width: 0.125rem;
+    --cf-focus-width: 0.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --cf-motion-fast: 0ms;
+  }
+}
+
+@media (forced-colors: active) {
+  :root {
+    --cf-bg: Canvas;
+    --cf-surface: Canvas;
+    --cf-surface-raised: Canvas;
+    --cf-text: CanvasText;
+    --cf-text-muted: CanvasText;
+    --cf-outline: CanvasText;
+    --cf-border: CanvasText;
+    --cf-primary: ButtonText;
+    --cf-primary-hover: Highlight;
+    --cf-on-primary: ButtonFace;
+    --cf-primary-container: Canvas;
+    --cf-on-primary-container: CanvasText;
+    --cf-secondary: Highlight;
+    --cf-on-secondary: HighlightText;
+    --cf-pass: CanvasText;
+    --cf-pass-bg: Canvas;
+    --cf-danger-fg: CanvasText;
+    --cf-danger-bg: Canvas;
+    --cf-focus: Highlight;
+  }
+}

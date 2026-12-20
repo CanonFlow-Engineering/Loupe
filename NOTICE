@@ -1,0 +1,12 @@
+Loupe
+Copyright (c) 2026 CanonFlow Engineering
+
+Loupe is distributed under the Apache License, Version 2.0.
+
+Loupe's interactive HTML diagram, explainer, and code-analysis delivery pipeline
+integrates and preserves the unmodified rendering runtime of Archify:
+  Copyright (c) 2026 tt-a1i (Archify)
+  Copyright (c) 2025 Cocoon AI
+  Licensed under the Apache License, Version 2.0 (with historical pre-transition
+  MIT grants preserved in ../archify/LICENSE-MIT and third-party notices in
+  ../archify/THIRD_PARTY_NOTICES.md).

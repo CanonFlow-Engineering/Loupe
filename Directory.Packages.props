@@ -1,0 +1,25 @@
+<Project>
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageVersion Include="Argu" Version="6.2.5" />
+    <PackageVersion Include="Expecto" Version="11.1.0" />
+    <PackageVersion Include="Expecto.FsCheck" Version="9.0.4" />
+    <PackageVersion Include="FsCheck" Version="2.16.6" />
+    <PackageVersion Include="FSharp.Compiler.Service" Version="43.13.404" />
+    <PackageVersion Include="FSharp.Core" Version="10.1.404" />
+    <PackageVersion Include="Ionide.ProjInfo.FCS" Version="0.76.0" />
+    <PackageVersion Include="Microsoft.Build" Version="18.10.1" />
+    <PackageVersion Include="Microsoft.Build.Framework" Version="18.10.1" />
+    <PackageVersion Include="Microsoft.Build.Locator" Version="1.9.1" />
+    <PackageVersion Include="Microsoft.CodeAnalysis.CSharp" Version="5.12.0" />
+    <PackageVersion Include="Microsoft.CodeAnalysis.CSharp.Workspaces" Version="5.12.0" />
+    <PackageVersion Include="Microsoft.CodeAnalysis.Workspaces.MSBuild" Version="5.12.0" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="17.10.0" />
+    <PackageVersion Include="Microsoft.Testing.Extensions.TrxReport" Version="2.3.0" />
+    <PackageVersion Include="System.Composition.AttributedModel" Version="11.0.0" />
+    <PackageVersion Include="Tomlyn" Version="0.17.0" />
+    <PackageVersion Include="YoloDev.Expecto.TestSdk" Version="0.16.0" />
+  </ItemGroup>
+</Project>

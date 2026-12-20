@@ -1,0 +1,156 @@
+{
+  "schemaVersion": "ux-assay-contract/1.0",
+  "product": "loupe-estate-cockpit",
+  "baselineDesignRevision": "0.1.0",
+  "pinnedReviewDate": "2026-12-20",
+  "formFactors": ["mobile", "tablet", "web"],
+  "locales": ["en-IN", "ta-IN"],
+  "mobileBottomNavCount": 0,
+  "budgets": {
+    "primaryActionsMax": 1,
+    "decisionsPerScreenMax": 2,
+    "formFieldsMax": 4,
+    "mobileBottomNavMax": 5,
+    "tapsToFirstValueMax": 2,
+    "screensToFirstValueMax": 1,
+    "targetMinPx": 24,
+    "targetRecommendedPx": 48,
+    "tamilLineHeightMin": 1.65,
+    "jsBundleKbMax": 200
+  },
+  "tokens": {
+    "light": {
+      "canvas": "css(--cf-bg)",
+      "surface": "css(--cf-surface)",
+      "text": "css(--cf-text)",
+      "textSecondary": "css(--cf-text-muted)",
+      "action": "css(--cf-primary)",
+      "actionText": "css(--cf-on-primary)",
+      "focus": "css(--cf-focus)",
+      "outline": "css(--cf-outline)"
+    },
+    "dark": {
+      "canvas": "css(--cf-bg)",
+      "surface": "css(--cf-surface)",
+      "text": "css(--cf-text)",
+      "textSecondary": "css(--cf-text-muted)",
+      "action": "css(--cf-primary)",
+      "actionText": "css(--cf-on-primary)",
+      "focus": "css(--cf-focus)",
+      "outline": "css(--cf-outline)"
+    },
+    "pairs": [
+      { "id": "body-on-surface", "foregroundKey": "text", "backgroundKey": "surface", "usage": "body-text" },
+      { "id": "secondary-on-surface", "foregroundKey": "textSecondary", "backgroundKey": "surface", "usage": "body-text" },
+      { "id": "cta-button", "foregroundKey": "actionText", "backgroundKey": "action", "usage": "ui-control" },
+      { "id": "focus-ring", "foregroundKey": "focus", "backgroundKey": "surface", "usage": "focus-ring" }
+    ],
+    "typography": [
+      { "role": "body", "fontFamily": "Inter, Noto Sans Tamil", "fontSizeRem": 1.0, "lineHeightRatio": 1.65, "scripts": ["Latin", "Tamil"] },
+      { "role": "heading", "fontFamily": "Inter, Noto Sans Tamil", "fontSizeRem": 1.15, "lineHeightRatio": 1.65, "scripts": ["Latin", "Tamil"] }
+    ],
+    "zStrata": [
+      { "name": "base", "zIndex": 0 },
+      { "name": "sticky", "zIndex": 100 },
+      { "name": "modal", "zIndex": 800 },
+      { "name": "skip", "zIndex": 1200 }
+    ],
+    "allowStackedModals": false,
+    "reducedMotionFallback": true
+  },
+  "flows": [
+    {
+      "id": "cockpit-exploration",
+      "title": "Filter CanonFlow Architecture Views and Export a Snapshot",
+      "initial": "loading_catalog",
+      "firstValueState": "inspecting_atlas",
+      "states": [
+        {
+          "id": "loading_catalog",
+          "kind": "async",
+          "screenId": "cockpit",
+          "timeoutMs": 2000,
+          "onFailure": "static_fallback",
+          "resumable": false,
+          "transitions": [
+            { "event": "hydrated", "target": "inspecting_atlas", "isUserTap": false, "preservesDraft": true }
+          ]
+        },
+        {
+          "id": "inspecting_atlas",
+          "kind": "sync",
+          "screenId": "cockpit",
+          "timeoutMs": null,
+          "onFailure": null,
+          "resumable": true,
+          "transitions": [
+            { "event": "export_snapshot", "target": "snapshot_exported", "isUserTap": true, "preservesDraft": true }
+          ]
+        },
+        {
+          "id": "static_fallback",
+          "kind": "error",
+          "screenId": "cockpit",
+          "timeoutMs": null,
+          "onFailure": null,
+          "resumable": true,
+          "transitions": [
+            { "event": "use_static_links", "target": "inspecting_atlas", "isUserTap": false, "preservesDraft": true }
+          ]
+        },
+        {
+          "id": "snapshot_exported",
+          "kind": "terminal",
+          "screenId": "cockpit",
+          "timeoutMs": null,
+          "onFailure": null,
+          "resumable": true,
+          "transitions": []
+        }
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "id": "cockpit",
+      "title": "Loupe Estate Cockpit",
+      "layouts": {
+        "mobile": "single-column stacked filter rail and stage cards with 48px touch controls",
+        "tablet": "header flex row and two-column filter controls above stage (>=600px)",
+        "web": "sticky left catalog rail and full-height interactive diagram stage (>=1024px)"
+      },
+      "primaryActions": 1,
+      "decisions": 2,
+      "formFields": 2,
+      "manualInputFieldIds": ["system-filter", "zoom-filter"],
+      "prefilledFieldIds": ["zoom-filter"],
+      "touchTargetPx": 48,
+      "focusNotObscured": true,
+      "allowsAuthPaste": true,
+      "states": {
+        "firstRunEmpty": { "kind": "supported", "summary": "Opens the default stage overview immediately with unfiltered system cards", "preservesDraft": true, "errorClass": null },
+        "loading": { "kind": "supported", "summary": "Disables snapshot export and shows awaiting-script preview status until hydration finishes", "preservesDraft": true, "errorClass": null },
+        "partialStale": { "kind": "supported", "summary": "Restores prior search text, zoom filter, and selected diagram from localStorage", "preservesDraft": true, "errorClass": null },
+        "userError": { "kind": "supported", "summary": "Zero-match filters show recovery guidance while keeping typed search text intact", "preservesDraft": true, "errorClass": "user-fixable" },
+        "systemError": { "kind": "supported", "summary": "Storage or download errors retain active selections and display retry guidance", "preservesDraft": true, "errorClass": "degraded" },
+        "offline": { "kind": "supported", "summary": "Self-contained local HTML, CSS, and script assets operate without network requests", "preservesDraft": true, "errorClass": null },
+        "authPermission": { "kind": "na", "reason": "Local offline architecture inspection cockpit requires no authentication" },
+        "extremeContent": { "kind": "supported", "summary": "Wraps buttons, breadcrumbs, and Tamil or Latin headings cleanly at 320px and 200% font size", "preservesDraft": true, "errorClass": null }
+      }
+    }
+  ],
+  "a2ui": {
+    "catalog": {
+      "catalogId": "urn:canonflow:a2ui:loupe-cockpit:1",
+      "protocolVersion": "1.0",
+      "components": [
+        { "name": "Card", "interactive": false, "requiresAccessibleLabel": false, "minTargetPx": 0, "allowsRawHtmlOrScript": false },
+        { "name": "Column", "interactive": false, "requiresAccessibleLabel": false, "minTargetPx": 0, "allowsRawHtmlOrScript": false },
+        { "name": "Text", "interactive": false, "requiresAccessibleLabel": false, "minTargetPx": 0, "allowsRawHtmlOrScript": false },
+        { "name": "Button", "interactive": true, "requiresAccessibleLabel": true, "minTargetPx": 48, "allowsRawHtmlOrScript": false }
+      ]
+    },
+    "streams": []
+  },
+  "waivers": []
+}
